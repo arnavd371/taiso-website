@@ -7,14 +7,14 @@
 <meta name="description" content="TAISO trains young people to test whether AI safety claims actually hold up. Join the first pilot cohort.">
 <style>
   :root {
-    --bg: #fbfaf8;
-    --bg-alt: #f2efe9;
-    --ink: #16181d;
-    --ink-soft: #4a4e57;
-    --accent: #1f4f3f;
-    --accent-soft: #e7efe9;
-    --border: #e3e0d8;
-    --max-width: 760px;
+    --bg: #f5f4ef;
+    --ink: #000;
+    --ink-soft: rgba(0, 0, 0, 0.62);
+    --border: #d4d3cb;
+    --border-hover: #c0bdad;
+    --max-width: 768px;
+    --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   }
 
   * { box-sizing: border-box; }
@@ -23,10 +23,11 @@
 
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 20px;
     color: var(--ink);
     background: var(--bg);
-    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -36,168 +37,234 @@
     padding: 0 24px;
   }
 
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding-top: 40px;
+    padding-bottom: 24px;
+  }
+
+  .logo {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  nav { display: flex; gap: 20px; }
+
+  nav a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-thickness: 1px;
+    font-size: 14px;
+  }
+
+  nav a:hover { text-decoration-thickness: 2px; }
+
   section {
-    padding: 88px 0;
+    padding: 56px 0;
     border-bottom: 1px solid var(--border);
   }
 
   section:last-of-type { border-bottom: none; }
 
   .eyebrow {
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     font-size: 13px;
-    font-weight: 600;
-    color: var(--accent);
-    margin: 0 0 16px;
+    color: var(--ink-soft);
+    margin: 0 0 12px;
   }
 
   h1 {
-    font-size: 42px;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    margin: 0 0 24px;
-    font-weight: 650;
+    font-family: var(--font-serif);
+    font-size: 38px;
+    line-height: 1.2;
+    font-weight: 400;
+    margin: 0 0 20px;
   }
 
   h2 {
-    font-size: 28px;
-    line-height: 1.25;
-    margin: 0 0 20px;
-    font-weight: 650;
-    letter-spacing: -0.01em;
+    font-family: var(--font-serif);
+    font-size: 26px;
+    line-height: 1.3;
+    font-weight: 400;
+    margin: 0 0 16px;
   }
 
   .lede {
-    font-size: 19px;
+    font-size: 15px;
+    line-height: 22px;
     color: var(--ink-soft);
-    margin: 0 0 32px;
-    max-width: 600px;
+    margin: 0 0 28px;
+    max-width: 560px;
   }
 
   p {
-    font-size: 17px;
+    font-size: 14px;
+    line-height: 21px;
     color: var(--ink-soft);
     margin: 0 0 16px;
   }
 
   .thesis p {
-    font-size: 19px;
+    font-size: 14px;
     color: var(--ink);
-    line-height: 1.7;
+    line-height: 22px;
   }
 
-  ul.points {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  ul.points li {
-    padding: 20px 0;
-    border-top: 1px solid var(--border);
-    font-size: 17px;
-    color: var(--ink);
-  }
-
-  ul.points li:first-child { border-top: none; }
-
-  .btn {
+  .hard-btn {
     display: inline-block;
-    background: var(--accent);
-    color: #fff;
+    background: #fff;
+    color: var(--ink);
     text-decoration: none;
-    font-size: 16px;
-    font-weight: 600;
-    padding: 14px 28px;
-    border-radius: 999px;
-    border: none;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    padding: 10px 18px;
+    border: 1px solid #000;
+    box-shadow: 3px 3px 0 #000;
     cursor: pointer;
-    transition: opacity 0.15s ease;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
   }
 
-  .btn:hover { opacity: 0.88; }
-
-  .hero {
-    padding-top: 120px;
-    padding-bottom: 96px;
+  .hard-btn:hover {
+    box-shadow: 5px 5px 0 #000;
   }
 
-  .status-pill {
+  .hard-btn:active {
+    box-shadow: 1px 1px 0 #000;
+    transform: translate(2px, 2px);
+  }
+
+  /* timeline list, modeled on pi.website's post list */
+  .timeline {
+    position: relative;
+    border-left: 1px solid var(--border);
+    padding: 4px 0;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-left: 24px;
+    margin-bottom: 16px;
+  }
+
+  .timeline-item:last-child { margin-bottom: 4px; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -29px;
+    top: 22px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #000;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--border);
+    padding: 16px 18px;
+    transition: all 0.15s ease;
+  }
+
+  .card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 3px 3px 0 var(--border-hover);
+    background: #fff;
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 21px;
+  }
+
+  .signup { background: var(--bg); }
+
+  .tag {
     display: inline-block;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 600;
-    padding: 6px 14px;
-    border-radius: 999px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
     margin-bottom: 20px;
-    letter-spacing: 0.01em;
-  }
-
-  .signup {
-    background: var(--bg-alt);
   }
 
   form {
-    margin-top: 32px;
+    margin-top: 28px;
     display: flex;
     flex-direction: column;
     gap: 16px;
-    max-width: 480px;
+    max-width: 440px;
   }
 
   label {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 13px;
     color: var(--ink);
     margin-bottom: 6px;
     display: block;
   }
 
-  input, select {
+  input {
     width: 100%;
-    padding: 12px 14px;
-    font-size: 16px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: var(--font-mono);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 0;
     background: #fff;
     color: var(--ink);
-    font-family: inherit;
   }
 
-  input:focus, select:focus {
+  input:focus {
     outline: none;
-    border-color: var(--accent);
+    border-color: #000;
   }
 
   .field { display: flex; flex-direction: column; }
 
   .form-note {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--ink-soft);
-    margin-top: 4px;
+    margin-top: 12px;
+    margin-bottom: 0;
   }
 
   .form-status {
-    font-size: 15px;
-    margin-top: 8px;
+    font-size: 14px;
+    margin-top: 10px;
     display: none;
   }
 
   .form-status.show { display: block; }
 
-  .form-status.success { color: var(--accent); }
+  .form-status.success { color: #2f6f4f; }
   .form-status.error { color: #a33; }
 
-  footer {
-    padding: 48px 0;
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: 1px solid #000;
+    padding: 24px 0 40px;
+    margin-top: 0;
   }
 
   footer p {
-    font-size: 14px;
-    color: var(--ink-soft);
+    font-family: var(--font-serif);
+    font-size: 16px;
+    color: var(--ink);
     margin: 0;
+  }
+
+  footer .contact {
+    font-family: var(--font-mono);
+    font-size: 13px;
   }
 
   footer a {
@@ -205,22 +272,31 @@
   }
 
   @media (max-width: 640px) {
-    section { padding: 56px 0; }
-    .hero { padding-top: 72px; padding-bottom: 56px; }
-    h1 { font-size: 32px; }
-    h2 { font-size: 24px; }
-    .lede { font-size: 17px; }
+    section { padding: 40px 0; }
+    header { padding-top: 28px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 22px; }
+    .timeline-item { margin-left: 18px; }
+    .timeline-dot { left: -23px; }
   }
 </style>
 </head>
 <body>
 
+<header class="wrap">
+  <a href="#" class="logo">TAISO</a>
+  <nav>
+    <a href="#program">Program</a>
+    <a href="#signup">Apply</a>
+    <a href="#founder">Founder</a>
+  </nav>
+</header>
+
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">TAISO</p>
     <h1>As AI grows more powerful, TAISO exists to raise the generation that will keep it safe.</h1>
     <p class="lede">AI safety is usually taught as something to discuss. We think it should be taught as something to test. TAISO trains young people to actually check whether the safety claims made about AI systems hold up.</p>
-    <a href="#signup" class="btn">Join the pilot cohort</a>
+    <a href="#signup" class="hard-btn">Join the pilot cohort</a>
   </div>
 </section>
 
@@ -231,15 +307,30 @@
   </div>
 </section>
 
-<section>
+<section id="program">
   <div class="wrap">
     <p class="eyebrow">What we do</p>
     <h2>What we're building</h2>
-    <ul class="points">
-      <li>We're starting with a technical curriculum covering AI safety foundations, interpretability basics, red-teaming, and how to critically evaluate safety claims and benchmarks.</li>
-      <li>Our first cohort will each pick a real, existing AI safety claim and investigate whether it actually holds up, publishing their findings with full methodology shown.</li>
-      <li>Over time, we're building toward an open, growing archive of student-tested AI safety claims.</li>
-    </ul>
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="timeline-dot"></span>
+        <div class="card">
+          <p>We're starting with a technical curriculum covering AI safety foundations, interpretability basics, red-teaming, and how to critically evaluate safety claims and benchmarks.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-dot"></span>
+        <div class="card">
+          <p>Our first cohort will each pick a real, existing AI safety claim and investigate whether it actually holds up, publishing their findings with full methodology shown.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-dot"></span>
+        <div class="card">
+          <p>Over time, we're building toward an open, growing archive of student-tested AI safety claims.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -253,7 +344,7 @@
 
 <section class="signup" id="signup">
   <div class="wrap">
-    <span class="status-pill">Pilot cohort, applications opening soon</span>
+    <span class="tag">Pilot cohort, applications opening soon</span>
     <h2>Get early access</h2>
     <p>TAISO hasn't launched yet. We're putting together our first small pilot cohort and want to hear from students who are curious about this work. Leave your details below and we'll reach out as applications open.</p>
 
@@ -271,7 +362,7 @@
         <input type="text" id="background" name="background" placeholder="e.g. 11th grade, Lincoln High, or self-taught">
       </div>
       <div>
-        <button type="submit" class="btn">Request early access</button>
+        <button type="submit" class="hard-btn">Request early access</button>
         <p class="form-note">We'll only use this to contact you about the pilot cohort.</p>
         <p class="form-status" id="form-status"></p>
       </div>
@@ -279,7 +370,7 @@
   </div>
 </section>
 
-<section>
+<section id="founder">
   <div class="wrap">
     <p class="eyebrow">Founder</p>
     <p>TAISO was founded by Arnav Dhiman, an independent researcher working across AI, computational biology, and quantum computing. His research has consistently focused on one question: does this method actually measure what it claims to. That question has led him to challenge widely used optimization metrics, question whether foundation models really outperform simpler baselines despite claims of superiority, and test whether claimed quantum advantages hold up under classical simulation. TAISO applies that same instinct to AI safety, teaching the next generation to verify, not just trust.</p>
@@ -288,12 +379,12 @@
 
 <footer>
   <div class="wrap">
-    <p>TAISO, 2026. Questions? <a href="mailto:hello@taiso.org">hello@taiso.org</a></p>
+    <p>TAISO</p>
+    <div class="contact">Questions? <a href="mailto:hello@taiso.org">hello@taiso.org</a></div>
   </div>
 </footer>
 
 <script>
-  // Replace with your deployed Google Apps Script Web App URL (see SETUP.md)
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_aVA6Nq4AHEh88PtXbAev4jxgkj4VVtbd-lye-WjID3qpS2Co15o5kMYEWgvn86CX/exec";
 
   const form = document.getElementById('signup-form');
