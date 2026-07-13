@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TAISO — Technical AI Safety Organization for youth</title>
-<meta name="description" content="TAISO trains young people to test whether AI safety claims actually hold up. Join the first pilot cohort.">
+<title>TAISO, Technical AI Safety Organization for youth</title>
+<meta name="description" content="TAISO is a youth-led organization training young people to test whether AI safety claims actually hold up.">
 <style>
   :root {
     --bg: #f5f4ef;
@@ -116,29 +116,6 @@
     line-height: 22px;
   }
 
-  .hard-btn {
-    display: inline-block;
-    background: #fff;
-    color: var(--ink);
-    text-decoration: none;
-    font-family: var(--font-mono);
-    font-size: 14px;
-    padding: 10px 18px;
-    border: 1px solid #000;
-    box-shadow: 3px 3px 0 #000;
-    cursor: pointer;
-    transition: box-shadow 0.15s ease, transform 0.15s ease;
-  }
-
-  .hard-btn:hover {
-    box-shadow: 5px 5px 0 #000;
-  }
-
-  .hard-btn:active {
-    box-shadow: 1px 1px 0 #000;
-    transform: translate(2px, 2px);
-  }
-
   /* timeline list, modeled on pi.website's post list */
   .timeline {
     position: relative;
@@ -184,68 +161,6 @@
     line-height: 21px;
   }
 
-  .signup { background: var(--bg); }
-
-  .tag {
-    display: inline-block;
-    font-size: 12px;
-    color: var(--ink-soft);
-    border: 1px solid var(--border);
-    padding: 4px 10px;
-    margin-bottom: 20px;
-  }
-
-  form {
-    margin-top: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    max-width: 440px;
-  }
-
-  label {
-    font-size: 13px;
-    color: var(--ink);
-    margin-bottom: 6px;
-    display: block;
-  }
-
-  input {
-    width: 100%;
-    padding: 10px 12px;
-    font-size: 14px;
-    font-family: var(--font-mono);
-    border: 1px solid var(--border);
-    border-radius: 0;
-    background: #fff;
-    color: var(--ink);
-  }
-
-  input:focus {
-    outline: none;
-    border-color: #000;
-  }
-
-  .field { display: flex; flex-direction: column; }
-
-  .form-note {
-    font-size: 12px;
-    color: var(--ink-soft);
-    margin-top: 12px;
-    margin-bottom: 0;
-  }
-
-  .form-status {
-    font-size: 14px;
-    margin-top: 10px;
-    display: none;
-  }
-
-  .form-status.show { display: block; }
-
-  .form-status.success { color: #2f6f4f; }
-  .form-status.error { color: #a33; }
-
   footer .wrap {
     display: flex;
     justify-content: space-between;
@@ -286,8 +201,8 @@
 <header class="wrap">
   <a href="#" class="logo">TAISO</a>
   <nav>
+    <a href="#youth">By Youth, For Youth</a>
     <a href="#program">Program</a>
-    <a href="#signup">Apply</a>
     <a href="#founder">Founder</a>
   </nav>
 </header>
@@ -296,7 +211,6 @@
   <div class="wrap">
     <h1>As AI grows more powerful, TAISO exists to raise the generation that will keep it safe.</h1>
     <p class="lede">AI safety is usually taught as something to discuss. We think it should be taught as something to test. TAISO trains young people to actually check whether the safety claims made about AI systems hold up.</p>
-    <a href="#signup" class="hard-btn">Join the pilot cohort</a>
   </div>
 </section>
 
@@ -304,6 +218,14 @@
   <div class="wrap">
     <h2>Why this exists</h2>
     <p>AI is the most powerful technology humanity has ever built. Every year the models get bigger, faster, and more capable, and every year they become more deeply woven into how young people learn, communicate, and make decisions. But the generation that will inherit this technology, and eventually be responsible for building and governing the next version of it, is being taught almost nothing about how to actually keep it safe. TAISO exists on a simple belief: as we keep advancing AI, we have to advance the number of people equipped to protect us from what that advancement can get wrong, in equal measure.</p>
+  </div>
+</section>
+
+<section id="youth">
+  <div class="wrap">
+    <p class="eyebrow">Who we are</p>
+    <h2>By youth, for youth</h2>
+    <p>TAISO is built and run by young people, for young people. This isn't an adult-led program that invites teens to participate, it's an organization where students shape the curriculum, run the investigations, and decide what TAISO becomes next. We think the people learning to verify AI safety claims should also be the people deciding how that work gets done.</p>
   </div>
 </section>
 
@@ -330,6 +252,12 @@
           <p>Over time, we're building toward an open, growing archive of student-tested AI safety claims.</p>
         </div>
       </div>
+      <div class="timeline-item">
+        <span class="timeline-dot"></span>
+        <div class="card">
+          <p>We also advocate for technical AI safety awareness and skill-building among youth, not just teach it.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -339,34 +267,6 @@
     <p class="eyebrow">How this is different</p>
     <h2>Not another AI club</h2>
     <p>Most AI literacy programs teach students to discuss AI's risks. Most advocacy groups push for AI policy. TAISO does neither of those things. We teach a specific technical skill: how to verify, with evidence and methodology, whether a claim about AI safety is actually true. That's a different discipline from awareness or advocacy, and we think it's one young people can genuinely learn to do well.</p>
-  </div>
-</section>
-
-<section class="signup" id="signup">
-  <div class="wrap">
-    <span class="tag">Pilot cohort, applications opening soon</span>
-    <h2>Get early access</h2>
-    <p>TAISO hasn't launched yet. We're putting together our first small pilot cohort and want to hear from students who are curious about this work. Leave your details below and we'll reach out as applications open.</p>
-
-    <form id="signup-form">
-      <div class="field">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" required>
-      </div>
-      <div class="field">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required>
-      </div>
-      <div class="field">
-        <label for="background">School / grade or background (optional)</label>
-        <input type="text" id="background" name="background" placeholder="e.g. 11th grade, Lincoln High, or self-taught">
-      </div>
-      <div>
-        <button type="submit" class="hard-btn">Request early access</button>
-        <p class="form-note">We'll only use this to contact you about the pilot cohort.</p>
-        <p class="form-status" id="form-status"></p>
-      </div>
-    </form>
   </div>
 </section>
 
@@ -383,35 +283,6 @@
     <div class="contact">Questions? <a href="mailto:hello@taiso.org">hello@taiso.org</a></div>
   </div>
 </footer>
-
-<script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_aVA6Nq4AHEh88PtXbAev4jxgkj4VVtbd-lye-WjID3qpS2Co15o5kMYEWgvn86CX/exec";
-
-  const form = document.getElementById('signup-form');
-  const status = document.getElementById('form-status');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    status.className = 'form-status show';
-    status.textContent = 'Submitting...';
-
-    const data = new FormData(form);
-
-    try {
-      await fetch(SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: data
-      });
-      status.className = 'form-status show success';
-      status.textContent = "Thanks, you're on the list. We'll be in touch as applications open.";
-      form.reset();
-    } catch (err) {
-      status.className = 'form-status show error';
-      status.textContent = 'Something went wrong. Please try again or email us directly.';
-    }
-  });
-</script>
 
 </body>
 </html>
