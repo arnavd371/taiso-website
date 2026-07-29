@@ -7,14 +7,13 @@
 <meta name="description" content="TAISO is a youth-led organization training young people to test whether AI safety claims actually hold up.">
 <style>
   :root {
-    --bg: #f5f4ef;
-    --ink: #000;
-    --ink-soft: rgba(0, 0, 0, 0.62);
-    --border: #d4d3cb;
-    --border-hover: #c0bdad;
-    --max-width: 768px;
-    --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --bg: #f3ede0;
+    --bg-deep: #eadfc9;
+    --ink: #1a1611;
+    --ink-soft: #746b58;
+    --line: #d9cca9;
+    --max-width: 1080px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
 
   * { box-sizing: border-box; }
@@ -23,188 +22,198 @@
 
   body {
     margin: 0;
-    font-family: var(--font-mono);
-    font-size: 14px;
-    line-height: 20px;
+    font-family: var(--font);
     color: var(--ink);
     background: var(--bg);
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
   .wrap {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 32px;
   }
 
   header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+  }
+
+  header .wrap {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     gap: 16px;
-    padding-top: 40px;
-    padding-bottom: 24px;
+    padding-top: 20px;
+    padding-bottom: 20px;
   }
 
   .logo {
-    font-family: var(--font-serif);
-    font-size: 22px;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--ink);
     text-decoration: none;
   }
 
-  nav { display: flex; gap: 20px; }
+  nav { display: flex; gap: 28px; }
 
   nav a {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 8px;
-    text-decoration-thickness: 1px;
-    font-size: 14px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.15s ease;
   }
 
-  nav a:hover { text-decoration-thickness: 2px; }
+  nav a:hover { color: var(--ink); }
 
   section {
-    padding: 56px 0;
-    border-bottom: 1px solid var(--border);
+    padding: 96px 0;
   }
 
-  section:last-of-type { border-bottom: none; }
+  section.alt { background: var(--bg-deep); }
 
   .eyebrow {
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     color: var(--ink-soft);
-    margin: 0 0 12px;
+    margin: 0 0 22px;
   }
 
   h1 {
-    font-family: var(--font-serif);
-    font-size: 38px;
-    line-height: 1.2;
-    font-weight: 400;
-    margin: 0 0 20px;
+    font-size: 58px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+    margin: 0 0 28px;
+    max-width: 840px;
   }
 
   h2 {
-    font-family: var(--font-serif);
-    font-size: 26px;
-    line-height: 1.3;
-    font-weight: 400;
-    margin: 0 0 16px;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    margin: 0 0 20px;
   }
 
   .lede {
-    font-size: 15px;
-    line-height: 22px;
+    font-size: 19px;
+    line-height: 1.6;
     color: var(--ink-soft);
-    margin: 0 0 28px;
-    max-width: 560px;
+    max-width: 600px;
+    margin: 0;
   }
 
   p {
-    font-size: 14px;
-    line-height: 21px;
+    font-size: 16px;
+    line-height: 1.7;
     color: var(--ink-soft);
     margin: 0 0 16px;
+    max-width: 700px;
   }
 
   .thesis p {
-    font-size: 14px;
     color: var(--ink);
-    line-height: 22px;
+    font-size: 17px;
   }
 
-  /* timeline list, modeled on pi.website's post list */
-  .timeline {
-    position: relative;
-    border-left: 1px solid var(--border);
-    padding: 4px 0;
+  .hero {
+    min-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 100px;
+    padding-bottom: 80px;
   }
 
-  .timeline-item {
-    position: relative;
-    margin-left: 24px;
-    margin-bottom: 16px;
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 56px;
+    row-gap: 48px;
+    margin-top: 16px;
   }
 
-  .timeline-item:last-child { margin-bottom: 4px; }
-
-  .timeline-dot {
-    position: absolute;
-    left: -29px;
-    top: 22px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #000;
+  .grid-item .num {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
   }
 
-  .card {
-    background: rgba(255, 255, 255, 0.6);
-    border: 1px solid var(--border);
-    padding: 16px 18px;
-    transition: all 0.15s ease;
-  }
-
-  .card:hover {
-    border-color: var(--border-hover);
-    box-shadow: 3px 3px 0 var(--border-hover);
-    background: #fff;
-  }
-
-  .card p {
+  .grid-item p {
     margin: 0;
-    font-size: 14px;
     color: var(--ink);
-    line-height: 21px;
+    font-size: 15px;
+    max-width: none;
+  }
+
+  footer {
+    padding: 40px 0;
+    background: var(--bg-deep);
   }
 
   footer .wrap {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: baseline;
-    border-top: 1px solid #000;
-    padding: 24px 0 40px;
-    margin-top: 0;
+    align-items: center;
+    gap: 12px;
   }
 
-  footer p {
-    font-family: var(--font-serif);
-    font-size: 16px;
+  footer .logo-small {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 14px;
     color: var(--ink);
-    margin: 0;
   }
 
   footer .contact {
-    font-family: var(--font-mono);
     font-size: 13px;
+    color: var(--ink-soft);
   }
 
   footer a {
     color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
-  @media (max-width: 640px) {
-    section { padding: 40px 0; }
-    header { padding-top: 28px; }
-    h1 { font-size: 28px; }
-    h2 { font-size: 22px; }
-    .timeline-item { margin-left: 18px; }
-    .timeline-dot { left: -23px; }
+  @media (max-width: 800px) {
+    section { padding: 64px 0; }
+    .hero { min-height: auto; padding-top: 64px; padding-bottom: 56px; }
+    h1 { font-size: 36px; }
+    h2 { font-size: 26px; }
+    .lede { font-size: 17px; }
+    .grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<header class="wrap">
-  <a href="#" class="logo">TAISO</a>
-  <nav>
-    <a href="#youth">By Youth, For Youth</a>
-    <a href="#program">Program</a>
-    <a href="#founder">Founder</a>
-  </nav>
+<header>
+  <div class="wrap">
+    <a href="#" class="logo">TAISO</a>
+    <nav>
+      <a href="#youth">By Youth, For Youth</a>
+      <a href="#program">Program</a>
+      <a href="#founder">Founder</a>
+    </nav>
+  </div>
 </header>
 
 <section class="hero">
@@ -221,7 +230,7 @@
   </div>
 </section>
 
-<section id="youth">
+<section id="youth" class="alt">
   <div class="wrap">
     <p class="eyebrow">Who we are</p>
     <h2>By youth, for youth</h2>
@@ -233,36 +242,28 @@
   <div class="wrap">
     <p class="eyebrow">What we do</p>
     <h2>What we're building</h2>
-    <div class="timeline">
-      <div class="timeline-item">
-        <span class="timeline-dot"></span>
-        <div class="card">
-          <p>We're starting with a technical curriculum covering AI safety foundations, interpretability basics, red-teaming, and how to critically evaluate safety claims and benchmarks.</p>
-        </div>
+    <div class="grid">
+      <div class="grid-item">
+        <span class="num">01</span>
+        <p>We're starting with a technical curriculum covering AI safety foundations, interpretability basics, red-teaming, and how to critically evaluate safety claims and benchmarks.</p>
       </div>
-      <div class="timeline-item">
-        <span class="timeline-dot"></span>
-        <div class="card">
-          <p>Our first cohort will each pick a real, existing AI safety claim and investigate whether it actually holds up, publishing their findings with full methodology shown.</p>
-        </div>
+      <div class="grid-item">
+        <span class="num">02</span>
+        <p>Our first cohort will each pick a real, existing AI safety claim and investigate whether it actually holds up, publishing their findings with full methodology shown.</p>
       </div>
-      <div class="timeline-item">
-        <span class="timeline-dot"></span>
-        <div class="card">
-          <p>Over time, we're building toward an open, growing archive of student-tested AI safety claims.</p>
-        </div>
+      <div class="grid-item">
+        <span class="num">03</span>
+        <p>Over time, we're building toward an open, growing archive of student-tested AI safety claims.</p>
       </div>
-      <div class="timeline-item">
-        <span class="timeline-dot"></span>
-        <div class="card">
-          <p>We also advocate for technical AI safety awareness and skill-building among youth, not just teach it.</p>
-        </div>
+      <div class="grid-item">
+        <span class="num">04</span>
+        <p>We also advocate for technical AI safety awareness and skill-building among youth, not just teach it.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section>
+<section class="alt">
   <div class="wrap">
     <p class="eyebrow">How this is different</p>
     <h2>Not another AI club</h2>
@@ -279,7 +280,7 @@
 
 <footer>
   <div class="wrap">
-    <p>TAISO</p>
+    <span class="logo-small">TAISO</span>
     <div class="contact">Questions? <a href="mailto:hello@taiso.org">hello@taiso.org</a></div>
   </div>
 </footer>
